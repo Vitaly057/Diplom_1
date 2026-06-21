@@ -1,24 +1,42 @@
-## Задание 1: Юнит-тесты
+# Diplom_1 — юнит-тесты Stellar Burgers
 
-### Автотесты для проверки программы, которая помогает заказать бургер в Stellar Burgers
+# О чём проект
+Юнит-тесты для учебной программы, которая помогает собрать бургер в [Stellar Burgers](https://stellarburgers.education-services.ru/).
+Проверяю классы `Bun`, `Burger`, `Ingredient` и `Database` из пакета `praktikum`.
 
-### Реализованные сценарии
+# Что проверяют тесты
+- `Bun` — получение названия булочки
+- `Burger` — установка булки, добавление ингредиента, расчёт цены, формирование чека
+- `Ingredient` — цена и тип (соус или начинка)
+- `Database` — списки доступных булок и ингредиентов, количество ингредиентов по типу
 
-Созданы юнит-тесты, покрывающие классы `Bun`, `Burger`, `Ingredient`, `Database`
+Тесты лежат в `tests/` (`test_bun.py`, `test_burger.py`, `test_ingredient.py`, `test_database.py`).
 
-Процент покрытия 100% (отчет: `htmlcov/index.html`)
+# Как запустить
+1. Создать venv и установить зависимости (если папка `venv` уже есть — создание можно пропустить, достаточно активировать):
+   ```
+   python -m venv venv
+   venv\Scripts\activate
+   pip install -r requirements.txt
+   ```
 
-### Структура проекта
+2. Запустить все тесты:
+   `pytest -v`
 
-- `praktikum` - пакет, содержащий код программы
-- `tests` - пакет, содержащий тесты, разделенные по классам. Например, `bun_test.py`, `burger_test.py` и т.д.
+3. Запустить один файл, например:
+   `pytest tests/test_burger.py -v`
 
-### Запуск автотестов
+4. Отчёт о покрытии (опционально):
+   `pytest --cov=praktikum --cov-report=html`
+   HTML-отчёт появится в `htmlcov/index.html` (покрытие ~94%).
 
-**Установка зависимостей**
+# Структура проекта
+- `praktikum/` — код программы (`bun.py`, `burger.py`, `ingredient.py`, `database.py`, `ingredient_types.py`)
+- `tests/` — юнит-тесты по классам
+- `requirements.txt`
 
-> `$ pip install -r requirements.txt`
-
-**Запуск автотестов и создание HTML-отчета о покрытии**
-
->  `$ pytest --cov=praktikum --cov-report=html`
+# Какие технологии использовал
+- Python 3.12
+- pytest
+- pytest-cov
+- unittest.mock (моки в тестах `Burger`)
